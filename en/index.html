@@ -84,7 +84,7 @@ p{margin:0}
 .btn.soft{color:var(--text);background:rgba(104,59,63,.8);box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn.text{min-height:40px;background:transparent;color:var(--accent);font-size:14.5px;font-weight:700}
 .btn svg{width:18px;height:18px;flex:none}
-.pair{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{width:100%;display:grid;gap:10px}
 .hint{width:100%;border-radius:12px;background:rgba(72,28,34,.75);box-shadow:inset 0 0 0 1px var(--edge);padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.4}
 .hint b{color:var(--text);font-weight:700}
 .foot{font-size:12.5px;color:var(--muted);text-wrap:balance;word-break:auto-phrase}
@@ -341,7 +341,7 @@ body{transition:background-color .3s}
       <h1>Rows and columns become poker hands.</h1>
       <p>Place cards on a 5×5 board and clear lines. A new deck every day, and Duello with your friends.</p>
       <div class="stores" id="stores">
-        <a class="btn go" id="ios" href="https://apps.apple.com/app/id6828195639"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>Download</small>App Store</span></a>
+        <a class="btn soft" href="#help"><svg aria-hidden="true"><use href="#i-mail"/></svg>Help</a>
         <a class="btn go" id="android" href="https://play.google.com/store/apps/details?id=com.semihtakilan.cartavia"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Download</small>Google Play</span></a>
       </div>
     </div>
@@ -366,7 +366,7 @@ body{transition:background-color .3s}
   <section class="sec" aria-labelledby="help">
     <h2 id="help">Help</h2>
     <div class="help">
-      <div class="qa"><details class="panel" open><summary>Where is my progress kept?</summary><p>Only on this device; the game does not back up your progress to the cloud.</p></details><details class="panel"><summary>How does the streak count?</summary><p>Every day you finish a Classic game, a daily deck or a Duello played to its last round counts. Save one missed day with an ad the next day.</p></details><details class="panel"><summary>How do I play with a friend?</summary><p>Home → Duello → With a friend: open a room and share its code, or enter your friend&#x27;s code.</p></details><details class="panel"><summary>Which ads are there?</summary><p>No banners. Optionally, watch an ad to continue once, undo when you&#x27;re out of undos, start a Daily Decks attempt with a Joker or save a broken streak. Short ads appear rarely, only when you leave a result screen.</p></details><details class="panel"><summary>How do I set notifications?</summary><p>Settings → Reminders. At most once a day; never 22:00–09:00.</p></details></div>
+      <div class="qa"><details class="panel" open><summary>Where is my progress kept?</summary><p>Only on this device; the game does not back up your progress to the cloud.</p></details><details class="panel"><summary>How does the streak count?</summary><p>Every day you finish a Classic game, a daily deck or a Duello played to its last round counts. Save one missed day with an ad the next day.</p></details><details class="panel"><summary>How do I play with a friend?</summary><p>Home → Duello → With a friend: open a room and share its code, or enter your friend&#x27;s code.</p></details><details class="panel"><summary>Weekly leaderboard rules</summary><p>The developer of Cartavia sponsors this free competition. Join the leaderboard and start Classic online. Each Monday at 00:00 UTC, the final standings reflect each player&#x27;s best verified score of the past week. The top three each earn a cosmetic stone with no cash value. Apple does not sponsor or participate in any way.</p></details><details class="panel"><summary>Which ads are there?</summary><p>No banners. Optionally, watch an ad to continue once, undo when you&#x27;re out of undos, start a Daily Decks attempt with a Joker or save a broken streak. (Android) Short ads appear rarely, only when you leave a result screen.</p></details><details class="panel"><summary>How do I set notifications?</summary><p>Settings → Reminders. At most once a day; never 22:00–09:00.</p></details></div>
       <div class="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg><h3>Write to us</h3>
         <a class="btn go" href="mailto:support@playcartavia.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@playcartavia.com</a>
         <a class="small" href="/privacy/#en">Privacy Policy</a></div>
@@ -376,15 +376,13 @@ body{transition:background-color .3s}
 <footer class="site-foot"><span>© 2026 Cartavia</span><span><a href="/privacy/#en">Privacy Policy</a> · <a href="mailto:support@playcartavia.com">support@playcartavia.com</a></span></footer>
 </div>
 <script>
-// The phone's own store first (the other one stays, quieter); on a computer both. The theme picker (choice 5C) dresses
+// The theme picker (choice 5C) dresses
 // this page in one of the game's four themes, every game screen with it; the choice stays in this browser. On the root page
 // only, a reader whose language the game speaks goes to that language's page. Nothing is sent anywhere.
 (function () {
   var ua = navigator.userAgent || "", android = /android/i.test(ua);
   var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  var a = document.getElementById("ios"), g = document.getElementById("android");
-  if (android) { a.className = "btn soft"; a.parentNode.insertBefore(g, a); }
-  if (ios) { g.className = "btn soft"; }
+  if (ios) document.getElementById("android").hidden = true;
   var KEY = "cartavia-site-theme", TOP = {"midnight": "#254260", "emerald": "#1A573F", "bordeaux": "#652F2E", "lavender": "#EBDFF3"}, LANG = "en", root = document.documentElement;
   var meta = document.querySelector('meta[name="theme-color"]');
   var picks = document.querySelectorAll("[data-pick]"), screens = document.querySelectorAll("img[data-scene]");

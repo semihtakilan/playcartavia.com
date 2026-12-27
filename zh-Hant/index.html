@@ -84,7 +84,7 @@ p{margin:0}
 .btn.soft{color:var(--text);background:rgba(104,59,63,.8);box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn.text{min-height:40px;background:transparent;color:var(--accent);font-size:14.5px;font-weight:700}
 .btn svg{width:18px;height:18px;flex:none}
-.pair{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{width:100%;display:grid;gap:10px}
 .hint{width:100%;border-radius:12px;background:rgba(72,28,34,.75);box-shadow:inset 0 0 0 1px var(--edge);padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.4}
 .hint b{color:var(--text);font-weight:700}
 .foot{font-size:12.5px;color:var(--muted);text-wrap:balance;word-break:auto-phrase}
@@ -341,7 +341,7 @@ body{transition:background-color .3s}
       <h1>橫列與直行組成撲克牌型。</h1>
       <p>把紙牌放上 5×5 盤面並消除線條。每天一副新牌組，還能和朋友玩 Duello。</p>
       <div class="stores" id="stores">
-        <a class="btn go" id="ios" href="https://apps.apple.com/app/id6828195639"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>下載</small>App Store</span></a>
+        <a class="btn soft" href="#help"><svg aria-hidden="true"><use href="#i-mail"/></svg>說明</a>
         <a class="btn go" id="android" href="https://play.google.com/store/apps/details?id=com.semihtakilan.cartavia"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>下載</small>Google Play</span></a>
       </div>
     </div>
@@ -366,7 +366,7 @@ body{transition:background-color .3s}
   <section class="sec" aria-labelledby="help">
     <h2 id="help">說明</h2>
     <div class="help">
-      <div class="qa"><details class="panel" open><summary>我的進度存在哪裡？</summary><p>只存在這台裝置上；遊戲不會把你的進度備份到雲端。</p></details><details class="panel"><summary>連續天數怎麼算？</summary><p>每天只要完成一局經典、一場每日挑戰，或打完一場 Duello 的所有回合就算一天。漏掉一天，隔天看廣告就能救回來。</p></details><details class="panel"><summary>怎麼和朋友玩？</summary><p>首頁 → Duello → 和朋友：開一個房間分享代碼，或輸入朋友的代碼。</p></details><details class="panel"><summary>有哪些廣告？</summary><p>沒有橫幅廣告。想要的時候，可以看廣告繼續一次、在復原次數用完時復原、帶鬼牌開始每日挑戰，或救回中斷的紀錄。短廣告很少出現，只在離開結果畫面時才會有。</p></details><details class="panel"><summary>通知怎麼設定？</summary><p>設定 → 提醒。一天最多一次，22:00～9:00 不打擾。</p></details></div>
+      <div class="qa"><details class="panel" open><summary>我的進度存在哪裡？</summary><p>只存在這台裝置上；遊戲不會把你的進度備份到雲端。</p></details><details class="panel"><summary>連續天數怎麼算？</summary><p>每天只要完成一局經典、一場每日挑戰，或打完一場 Duello 的所有回合就算一天。漏掉一天，隔天看廣告就能救回來。</p></details><details class="panel"><summary>怎麼和朋友玩？</summary><p>首頁 → Duello → 和朋友：開一個房間分享代碼，或輸入朋友的代碼。</p></details><details class="panel"><summary>每週排行榜規則</summary><p>本活動由 Cartavia 開發者主辦，免費參加。加入排行榜後，連線開始經典模式。每週一 00:00 UTC 依各玩家上週通過驗證的最高分排名。前三名各獲得一顆沒有現金價值的裝飾寶石。Apple 並未贊助，也未以任何方式參與。</p></details><details class="panel"><summary>有哪些廣告？</summary><p>沒有橫幅廣告。想要的時候，可以看廣告繼續一次、在復原次數用完時復原、帶鬼牌開始每日挑戰，或救回中斷的紀錄。 (Android) 短廣告很少出現，只在離開結果畫面時才會有。</p></details><details class="panel"><summary>通知怎麼設定？</summary><p>設定 → 提醒。一天最多一次，22:00～9:00 不打擾。</p></details></div>
       <div class="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg><h3>寫信給我們</h3>
         <a class="btn go" href="mailto:support@playcartavia.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@playcartavia.com</a>
         <a class="small" href="/privacy/#zh-Hant">隱私權政策</a></div>
@@ -376,15 +376,13 @@ body{transition:background-color .3s}
 <footer class="site-foot"><span>© 2026 Cartavia</span><span><a href="/privacy/#zh-Hant">隱私權政策</a> · <a href="mailto:support@playcartavia.com">support@playcartavia.com</a></span></footer>
 </div>
 <script>
-// The phone's own store first (the other one stays, quieter); on a computer both. The theme picker (choice 5C) dresses
+// The theme picker (choice 5C) dresses
 // this page in one of the game's four themes, every game screen with it; the choice stays in this browser. On the root page
 // only, a reader whose language the game speaks goes to that language's page. Nothing is sent anywhere.
 (function () {
   var ua = navigator.userAgent || "", android = /android/i.test(ua);
   var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  var a = document.getElementById("ios"), g = document.getElementById("android");
-  if (android) { a.className = "btn soft"; a.parentNode.insertBefore(g, a); }
-  if (ios) { g.className = "btn soft"; }
+  if (ios) document.getElementById("android").hidden = true;
   var KEY = "cartavia-site-theme", TOP = {"midnight": "#254260", "emerald": "#1A573F", "bordeaux": "#652F2E", "lavender": "#EBDFF3"}, LANG = "zh-Hant", root = document.documentElement;
   var meta = document.querySelector('meta[name="theme-color"]');
   var picks = document.querySelectorAll("[data-pick]"), screens = document.querySelectorAll("img[data-scene]");

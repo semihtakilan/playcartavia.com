@@ -84,7 +84,7 @@ p{margin:0}
 .btn.soft{color:var(--text);background:rgba(104,59,63,.8);box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn.text{min-height:40px;background:transparent;color:var(--accent);font-size:14.5px;font-weight:700}
 .btn svg{width:18px;height:18px;flex:none}
-.pair{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{width:100%;display:grid;gap:10px}
 .hint{width:100%;border-radius:12px;background:rgba(72,28,34,.75);box-shadow:inset 0 0 0 1px var(--edge);padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.4}
 .hint b{color:var(--text);font-weight:700}
 .foot{font-size:12.5px;color:var(--muted);text-wrap:balance;word-break:auto-phrase}
@@ -341,7 +341,7 @@ body{transition:background-color .3s}
       <h1>Les lignes et les colonnes deviennent des mains de poker.</h1>
       <p>Pose des cartes sur une grille 5×5 et vide des lignes. Un nouveau paquet chaque jour, et Duello entre amis.</p>
       <div class="stores" id="stores">
-        <a class="btn go" id="ios" href="https://apps.apple.com/app/id6828195639"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>Télécharger</small>App Store</span></a>
+        <a class="btn soft" href="#help"><svg aria-hidden="true"><use href="#i-mail"/></svg>Aide</a>
         <a class="btn go" id="android" href="https://play.google.com/store/apps/details?id=com.semihtakilan.cartavia"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Télécharger</small>Google Play</span></a>
       </div>
     </div>
@@ -366,7 +366,7 @@ body{transition:background-color .3s}
   <section class="sec" aria-labelledby="help">
     <h2 id="help">Aide</h2>
     <div class="help">
-      <div class="qa"><details class="panel" open><summary>Où est enregistrée ma progression ?</summary><p>Uniquement sur cet appareil ; le jeu ne sauvegarde pas ta progression dans le cloud.</p></details><details class="panel"><summary>Comment compte la série ?</summary><p>Chaque jour où tu termines une partie Classique, un défi du jour ou un Duello joué jusqu&#x27;à la dernière manche compte. Un jour manqué peut être rattrapé le lendemain avec une pub.</p></details><details class="panel"><summary>Comment jouer avec un ami ?</summary><p>Accueil → Duello → Entre amis : ouvre un salon et partage le code, ou saisis un code reçu.</p></details><details class="panel"><summary>Quelles pubs y a-t-il ?</summary><p>Aucune bannière. Si tu veux, regarde une pub pour continuer une fois, annuler quand tu n&#x27;as plus d&#x27;annulations, commencer un essai des Défis du jour avec un Joker ou sauver une série perdue. Les pubs courtes sont rares et n&#x27;apparaissent qu&#x27;en quittant l&#x27;écran de résultat.</p></details><details class="panel"><summary>Comment régler les notifications ?</summary><p>Réglages → Rappels. Une fois par jour au maximum, jamais entre 22 h et 9 h.</p></details></div>
+      <div class="qa"><details class="panel" open><summary>Où est enregistrée ma progression ?</summary><p>Uniquement sur cet appareil ; le jeu ne sauvegarde pas ta progression dans le cloud.</p></details><details class="panel"><summary>Comment compte la série ?</summary><p>Chaque jour où tu termines une partie Classique, un défi du jour ou un Duello joué jusqu&#x27;à la dernière manche compte. Un jour manqué peut être rattrapé le lendemain avec une pub.</p></details><details class="panel"><summary>Comment jouer avec un ami ?</summary><p>Accueil → Duello → Entre amis : ouvre un salon et partage le code, ou saisis un code reçu.</p></details><details class="panel"><summary>Règles du classement de la semaine</summary><p>Le développeur de Cartavia organise ce concours gratuit. Rejoins le classement et lance une partie Classique en ligne. Le lundi à 00:00 UTC, le meilleur score validé de la semaine écoulée détermine le rang de chacun. Les trois premiers gagnent une pierre sans valeur marchande. Apple ne parraine pas le concours et n’y participe en aucune façon.</p></details><details class="panel"><summary>Quelles pubs y a-t-il ?</summary><p>Aucune bannière. Si tu veux, regarde une pub pour continuer une fois, annuler quand tu n&#x27;as plus d&#x27;annulations, commencer un essai des Défis du jour avec un Joker ou sauver une série perdue. (Android) Les pubs courtes sont rares et n&#x27;apparaissent qu&#x27;en quittant l&#x27;écran de résultat.</p></details><details class="panel"><summary>Comment régler les notifications ?</summary><p>Réglages → Rappels. Une fois par jour au maximum, jamais entre 22 h et 9 h.</p></details></div>
       <div class="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg><h3>Nous écrire</h3>
         <a class="btn go" href="mailto:support@playcartavia.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@playcartavia.com</a>
         <a class="small" href="/privacy/#fr">Politique de confidentialité</a></div>
@@ -376,15 +376,13 @@ body{transition:background-color .3s}
 <footer class="site-foot"><span>© 2026 Cartavia</span><span><a href="/privacy/#fr">Politique de confidentialité</a> · <a href="mailto:support@playcartavia.com">support@playcartavia.com</a></span></footer>
 </div>
 <script>
-// The phone's own store first (the other one stays, quieter); on a computer both. The theme picker (choice 5C) dresses
+// The theme picker (choice 5C) dresses
 // this page in one of the game's four themes, every game screen with it; the choice stays in this browser. On the root page
 // only, a reader whose language the game speaks goes to that language's page. Nothing is sent anywhere.
 (function () {
   var ua = navigator.userAgent || "", android = /android/i.test(ua);
   var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  var a = document.getElementById("ios"), g = document.getElementById("android");
-  if (android) { a.className = "btn soft"; a.parentNode.insertBefore(g, a); }
-  if (ios) { g.className = "btn soft"; }
+  if (ios) document.getElementById("android").hidden = true;
   var KEY = "cartavia-site-theme", TOP = {"midnight": "#254260", "emerald": "#1A573F", "bordeaux": "#652F2E", "lavender": "#EBDFF3"}, LANG = "fr", root = document.documentElement;
   var meta = document.querySelector('meta[name="theme-color"]');
   var picks = document.querySelectorAll("[data-pick]"), screens = document.querySelectorAll("img[data-scene]");

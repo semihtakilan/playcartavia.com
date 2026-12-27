@@ -84,7 +84,7 @@ p{margin:0}
 .btn.soft{color:var(--text);background:rgba(104,59,63,.8);box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn.text{min-height:40px;background:transparent;color:var(--accent);font-size:14.5px;font-weight:700}
 .btn svg{width:18px;height:18px;flex:none}
-.pair{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{width:100%;display:grid;gap:10px}
 .hint{width:100%;border-radius:12px;background:rgba(72,28,34,.75);box-shadow:inset 0 0 0 1px var(--edge);padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.4}
 .hint b{color:var(--text);font-weight:700}
 .foot{font-size:12.5px;color:var(--muted);text-wrap:balance;word-break:auto-phrase}
@@ -341,7 +341,7 @@ body{transition:background-color .3s}
       <h1>가로줄과 세로줄이 포커 족보가 돼요.</h1>
       <p>5×5 보드에 카드를 놓고 줄을 지워요. 매일 새로운 덱, 친구와는 Duello.</p>
       <div class="stores" id="stores">
-        <a class="btn go" id="ios" href="https://apps.apple.com/app/id6828195639"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>다운로드</small>App Store</span></a>
+        <a class="btn soft" href="#help"><svg aria-hidden="true"><use href="#i-mail"/></svg>도움말</a>
         <a class="btn go" id="android" href="https://play.google.com/store/apps/details?id=com.semihtakilan.cartavia"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>다운로드</small>Google Play</span></a>
       </div>
     </div>
@@ -366,7 +366,7 @@ body{transition:background-color .3s}
   <section class="sec" aria-labelledby="help">
     <h2 id="help">도움말</h2>
     <div class="help">
-      <div class="qa"><details class="panel" open><summary>진행 상황은 어디에 저장되나요?</summary><p>이 기기에만 저장돼요. 게임은 진행 상황을 클라우드에 백업하지 않아요.</p></details><details class="panel"><summary>연속 기록은 어떻게 세나요?</summary><p>클래식이나 데일리 덱을 하나 끝내거나 Duello를 마지막 라운드까지 한 날마다 세요. 하루를 놓쳐도 다음 날 광고를 보면 되찾을 수 있어요.</p></details><details class="panel"><summary>친구와 어떻게 하나요?</summary><p>홈 → Duello → 친구와: 방을 만들어 코드를 공유하거나 친구의 코드를 입력하세요.</p></details><details class="panel"><summary>어떤 광고가 있나요?</summary><p>배너 광고는 없어요. 원할 때만 광고를 보고 한 번 이어하거나, 되돌리기를 다 썼을 때 되돌리거나, 데일리를 조커로 시작하거나, 끊긴 기록을 되찾을 수 있어요. 짧은 광고는 결과 화면을 나갈 때 가끔만 나와요.</p></details><details class="panel"><summary>알림은 어떻게 설정하나요?</summary><p>설정 → 알림. 하루에 한 번까지, 22:00~9:00에는 보내지 않아요.</p></details></div>
+      <div class="qa"><details class="panel" open><summary>진행 상황은 어디에 저장되나요?</summary><p>이 기기에만 저장돼요. 게임은 진행 상황을 클라우드에 백업하지 않아요.</p></details><details class="panel"><summary>연속 기록은 어떻게 세나요?</summary><p>클래식이나 데일리 덱을 하나 끝내거나 Duello를 마지막 라운드까지 한 날마다 세요. 하루를 놓쳐도 다음 날 광고를 보면 되찾을 수 있어요.</p></details><details class="panel"><summary>친구와 어떻게 하나요?</summary><p>홈 → Duello → 친구와: 방을 만들어 코드를 공유하거나 친구의 코드를 입력하세요.</p></details><details class="panel"><summary>주간 순위 규칙</summary><p>Cartavia 개발자가 주최하며 참가는 무료예요. 순위표에 참여하고 온라인에서 클래식을 시작하세요. 매주 월요일 00:00 UTC에 지난주에 검증된 각 플레이어의 최고 점수로 순위를 정해요. 상위 3명은 현금 가치가 없는 장식용 보석을 받아요. Apple은 후원하거나 어떤 방식으로도 관여하지 않아요.</p></details><details class="panel"><summary>어떤 광고가 있나요?</summary><p>배너 광고는 없어요. 원할 때만 광고를 보고 한 번 이어하거나, 되돌리기를 다 썼을 때 되돌리거나, 데일리를 조커로 시작하거나, 끊긴 기록을 되찾을 수 있어요. (Android) 짧은 광고는 결과 화면을 나갈 때 가끔만 나와요.</p></details><details class="panel"><summary>알림은 어떻게 설정하나요?</summary><p>설정 → 알림. 하루에 한 번까지, 22:00~9:00에는 보내지 않아요.</p></details></div>
       <div class="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg><h3>문의하기</h3>
         <a class="btn go" href="mailto:support@playcartavia.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@playcartavia.com</a>
         <a class="small" href="/privacy/#ko">개인정보처리방침</a></div>
@@ -376,15 +376,13 @@ body{transition:background-color .3s}
 <footer class="site-foot"><span>© 2026 Cartavia</span><span><a href="/privacy/#ko">개인정보처리방침</a> · <a href="mailto:support@playcartavia.com">support@playcartavia.com</a></span></footer>
 </div>
 <script>
-// The phone's own store first (the other one stays, quieter); on a computer both. The theme picker (choice 5C) dresses
+// The theme picker (choice 5C) dresses
 // this page in one of the game's four themes, every game screen with it; the choice stays in this browser. On the root page
 // only, a reader whose language the game speaks goes to that language's page. Nothing is sent anywhere.
 (function () {
   var ua = navigator.userAgent || "", android = /android/i.test(ua);
   var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  var a = document.getElementById("ios"), g = document.getElementById("android");
-  if (android) { a.className = "btn soft"; a.parentNode.insertBefore(g, a); }
-  if (ios) { g.className = "btn soft"; }
+  if (ios) document.getElementById("android").hidden = true;
   var KEY = "cartavia-site-theme", TOP = {"midnight": "#254260", "emerald": "#1A573F", "bordeaux": "#652F2E", "lavender": "#EBDFF3"}, LANG = "ko", root = document.documentElement;
   var meta = document.querySelector('meta[name="theme-color"]');
   var picks = document.querySelectorAll("[data-pick]"), screens = document.querySelectorAll("img[data-scene]");

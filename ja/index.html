@@ -84,7 +84,7 @@ p{margin:0}
 .btn.soft{color:var(--text);background:rgba(104,59,63,.8);box-shadow:inset 0 0 0 1px var(--edge),inset 0 1px 0 rgba(255,255,255,.12)}
 .btn.text{min-height:40px;background:transparent;color:var(--accent);font-size:14.5px;font-weight:700}
 .btn svg{width:18px;height:18px;flex:none}
-.pair{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{width:100%;display:grid;gap:10px}
 .hint{width:100%;border-radius:12px;background:rgba(72,28,34,.75);box-shadow:inset 0 0 0 1px var(--edge);padding:10px 12px;font-size:13px;color:var(--muted);line-height:1.4}
 .hint b{color:var(--text);font-weight:700}
 .foot{font-size:12.5px;color:var(--muted);text-wrap:balance;word-break:auto-phrase}
@@ -341,7 +341,7 @@ body{transition:background-color .3s}
       <h1>行と列がポーカーの役になる。</h1>
       <p>5×5の盤面にカードを置いてラインを消そう。毎日新しいデッキ、友達とはDuello。</p>
       <div class="stores" id="stores">
-        <a class="btn go" id="ios" href="https://apps.apple.com/app/id6828195639"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><small>ダウンロード</small>App Store</span></a>
+        <a class="btn soft" href="#help"><svg aria-hidden="true"><use href="#i-mail"/></svg>ヘルプ</a>
         <a class="btn go" id="android" href="https://play.google.com/store/apps/details?id=com.semihtakilan.cartavia"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>ダウンロード</small>Google Play</span></a>
       </div>
     </div>
@@ -366,7 +366,7 @@ body{transition:background-color .3s}
   <section class="sec" aria-labelledby="help">
     <h2 id="help">ヘルプ</h2>
     <div class="help">
-      <div class="qa"><details class="panel" open><summary>進行状況はどこに保存される？</summary><p>この端末だけに保存される。ゲームが進行状況をクラウドにバックアップすることはない。</p></details><details class="panel"><summary>連続記録はどう数える？</summary><p>クラシックかデイリーを1ゲーム終えるか、Duelloを最後のラウンドまで遊んだ日がカウントされる。1日逃しても、次の日に広告を見れば取り戻せる。</p></details><details class="panel"><summary>友達と遊ぶには？</summary><p>ホーム → Duello → 友達と：部屋を作ってコードを共有するか、友達のコードを入力しよう。</p></details><details class="panel"><summary>どんな広告がある？</summary><p>バナー広告はない。見たいときだけ、広告で1回コンティニューしたり、回数がないときに元に戻したり、デイリーをジョーカーで始めたり、とぎれた記録を取り戻したりできる。短い広告は、結果画面を閉じるときにまれに出るだけ。</p></details><details class="panel"><summary>通知の設定は？</summary><p>設定 → リマインダー。1日1回まで、22:00〜9:00は送らない。</p></details></div>
+      <div class="qa"><details class="panel" open><summary>進行状況はどこに保存される？</summary><p>この端末だけに保存される。ゲームが進行状況をクラウドにバックアップすることはない。</p></details><details class="panel"><summary>連続記録はどう数える？</summary><p>クラシックかデイリーを1ゲーム終えるか、Duelloを最後のラウンドまで遊んだ日がカウントされる。1日逃しても、次の日に広告を見れば取り戻せる。</p></details><details class="panel"><summary>友達と遊ぶには？</summary><p>ホーム → Duello → 友達と：部屋を作ってコードを共有するか、友達のコードを入力しよう。</p></details><details class="panel"><summary>週間ランキングのルール</summary><p>Cartaviaの開発者が主催し、参加は無料です。ランキングに参加し、オンラインでクラシックを開始します。毎週月曜日の00:00（UTC）に、前週の各プレイヤーの確認済み最高得点で順位が決まります。上位3人に換金できない飾りの石が贈られます。Appleは協賛も関与もしていません。</p></details><details class="panel"><summary>どんな広告がある？</summary><p>バナー広告はない。見たいときだけ、広告で1回コンティニューしたり、回数がないときに元に戻したり、デイリーをジョーカーで始めたり、とぎれた記録を取り戻したりできる。 (Android) 短い広告は、結果画面を閉じるときにまれに出るだけ。</p></details><details class="panel"><summary>通知の設定は？</summary><p>設定 → リマインダー。1日1回まで、22:00〜9:00は送らない。</p></details></div>
       <div class="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg><h3>お問い合わせ</h3>
         <a class="btn go" href="mailto:support@playcartavia.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>support@playcartavia.com</a>
         <a class="small" href="/privacy/#ja">プライバシーポリシー</a></div>
@@ -376,15 +376,13 @@ body{transition:background-color .3s}
 <footer class="site-foot"><span>© 2026 Cartavia</span><span><a href="/privacy/#ja">プライバシーポリシー</a> · <a href="mailto:support@playcartavia.com">support@playcartavia.com</a></span></footer>
 </div>
 <script>
-// The phone's own store first (the other one stays, quieter); on a computer both. The theme picker (choice 5C) dresses
+// The theme picker (choice 5C) dresses
 // this page in one of the game's four themes, every game screen with it; the choice stays in this browser. On the root page
 // only, a reader whose language the game speaks goes to that language's page. Nothing is sent anywhere.
 (function () {
   var ua = navigator.userAgent || "", android = /android/i.test(ua);
   var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  var a = document.getElementById("ios"), g = document.getElementById("android");
-  if (android) { a.className = "btn soft"; a.parentNode.insertBefore(g, a); }
-  if (ios) { g.className = "btn soft"; }
+  if (ios) document.getElementById("android").hidden = true;
   var KEY = "cartavia-site-theme", TOP = {"midnight": "#254260", "emerald": "#1A573F", "bordeaux": "#652F2E", "lavender": "#EBDFF3"}, LANG = "ja", root = document.documentElement;
   var meta = document.querySelector('meta[name="theme-color"]');
   var picks = document.querySelectorAll("[data-pick]"), screens = document.querySelectorAll("img[data-scene]");
